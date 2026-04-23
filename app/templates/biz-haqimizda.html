@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %} Biz haqimizda {% endblock title %}
+
+{% block content %}
+<main class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <div class="kicker">Jamoa</div>
+                <h2>TezKart qanday yaratilgan</h2>
+                <p>Bu demo o'ziga xos kontent oqimi va modulli bloklar bilan yig'ilgan.</p></div>
+        </div>
+        <div class="story-grid">
+            <article class="panel story-card"><span class="chip">Missiya</span>
+                <h3>Qidirish vaqtini kamaytirish</h3>
+                <p class="muted">Foydalanuvchi sahifada kamroq adashishi uchun navigatsiya kompakt qilindi.</p>
+            </article>
+            <article class="panel story-card"><span class="chip">Dizayn</span>
+                <h3>Panel + katalog uslubi</h3>
+                <p class="muted">Bitta uzun landing emas, modulli commerce bloklari ishlatildi.</p></article>
+            <article class="panel story-card"><span class="chip">Servis</span>
+                <h3>Tezkor jarayon</h3>
+                <p class="muted">Savatcha va checkout sahifalari aniq CTA lar bilan ajratildi.</p></article>
+        </div>
+    </div>
+</main>
+{% endblock content %}

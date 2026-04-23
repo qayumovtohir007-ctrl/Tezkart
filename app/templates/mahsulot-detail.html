@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %} Mahsulotlar {% endblock title %}
+
+{% block content %}
+<main class="section">
+    <div class="container detail-layout">
+        <div class="panel gallery-main">
+            <img src=" {{ product.img.url }} " alt="MacBook">
+            <div class="stats" style="margin-top:20px">
+                <div class="stat">{{ product.title }}</div>
+
+            </div>
+        </div>
+        <div class="panel detail-info">
+            <div class="chip">Flagman tanlov</div>
+            <h1 style="font-size:42px;margin:16px 0 10px">{{ product.title }}</h1>
+            <div class="rating">
+
+                    <ul class="rating">
+    <li class="{% if product.review < 1 %}empty{% endif %}">
+        <i class="fa fa-star"></i>
+    </li>
+    <li class="{% if product.review < 2 %}empty{% endif %}">
+        <i class="fa fa-star"></i>
+    </li>
+    <li class="{% if product.review < 3 %}empty{% endif %}">
+        <i class="fa fa-star"></i>
+    </li>
+    <li class="{% if product.review < 4 %}empty{% endif %}">
+        <i class="fa fa-star"></i>
+    </li>
+    <li class="{% if product.review < 5 %}empty{% endif %}">
+        <i class="fa fa-star"></i>
+    </li>
+</ul>
+
+            </div>
+            <p class="muted">{{ product.description }}</p>
+            <div class="product-price" style="margin:24px 0">
+                <div>
+                    <div class="price">{{ product.price }} $</div>
+                    <div class="old">{{ product.old_price }} $</div>
+                </div>
+                <a class="btn primary" href="savatcha.html">Savatga qo'shish</a></div>
+            <div class="benefits">
+                <div class="benefit">Rasmiy kafolat va servis markazlari</div>
+                <div class="benefit">Olib ketish yoki kuryer orqali yetkazish</div>
+                <div class="benefit">Bo'lib to'lash va korporativ buyurtma imkoniyati</div>
+            </div>
+            <a class="btn soft" href="checkout.html" style="width:100%">Hozir rasmiylashtirish</a></div>
+    </div>
+</main>
+{% endblock content %}

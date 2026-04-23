@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+
+{% block title %} Bosh sahifa {% endblock title %}
+
+{% block content %}
+
+<main>
+    <section class="hero-shell">
+        <div class="container hero-grid">
+            <div class="panel hero-main">
+                <span class="hero-badge">Yangi formatdagi online shopping</span>
+                <h1>Klassik marketplace emas, tartibli va tez <span style="color:var(--primary)">shopping flow</span>
+                </h1>
+                <p>Bu versiyada struktura boshqacha: katalogga yo'naltirilgan sahifa, modulli aksiyalar, kompakt
+                    kartalar va aniq navigatsiya.</p>
+                <div class="hero-actions"><a class="btn primary" href="{% url 'mahsulotlar' %}">Katalogni ochish</a><a
+                        class="btn soft" href="#collections">Kolleksiyalar</a></div>
+                <div class="stats">
+                    <div class="stat"><strong>2 soat</strong><span>tez yetkazib berish</span></div>
+                    <div class="stat"><strong>1200+</strong><span>faol mahsulot</span></div>
+                    <div class="stat"><strong>4.9</strong><span>o'rtacha baho</span></div>
+                </div>
+            </div>
+            <div class="hero-side">
+                <div class="panel card center"><img src="assets/images/hero-grid.svg" alt="grid"></div>
+                <div class="panel card">
+                    <div class="kicker">Bugungi tanlov</div>
+                    <h3>Tez topiladigan kolleksiyalar</h3>
+                    <div class="quick-list">
+                        <div class="quick-item">
+                            <div class="thumb"><img
+                                    src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80"
+                                    alt=""></div>
+                            <div><strong>Flagman smartfonlar</strong><br><small>Premium segment</small></div>
+                        </div>
+                        <div class="quick-item">
+                            <div class="thumb"><img
+                                    src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?auto=format&fit=crop&w=900&q=80"
+                                    alt=""></div>
+                            <div><strong>Yengil noutbuklar</strong><br><small>Ofis va freelance</small></div>
+                        </div>
+                        <div class="quick-item">
+                            <div class="thumb"><img
+                                    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+                                    alt=""></div>
+                            <div><strong>Audio gadjetlar</strong><br><small>Kunlik foydalanish</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="collections">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="kicker">Kolleksiyalar</div>
+                    <h2>Bir xil emas, blokli layout</h2>
+                    <p>Hero ostida to'g'ridan-to'g'ri mahsulot grid emas, avval kolleksiya kartalari.</p></div>
+                <a class="btn soft" href="{% url 'mahsulotlar' %}">Barchasi</a></div>
+            <div class="promo-grid">
+                <div class="promo-stack">
+                    <div class="panel promo-card violet">
+                        <div><span class="chip" style="background:rgba(255,255,255,.18);color:#fff">Work setup</span>
+                            <h3 style="font-size:28px">Noutbuk + audio + aksessuar</h3>
+                            <p>Uy ofisi uchun tayyor kombinatsiyalar.</p></div>
+                        <a href="{% url 'mahsulotlar' %}" class="btn soft">Ko'rish</a></div>
+                    <div class="panel promo-card">
+                        <div><span class="chip">Smart home</span>
+                            <h3>Uy uchun foydali texnika</h3>
+                            <p class="muted">Kundalik hayotni yengillashtiradigan mahsulotlar.</p></div>
+                        <a href="{% url 'mahsulotlar' %}" class="btn primary">Tanlash</a></div>
+                </div>
+                <div class="panel promo-card alt">
+                    <div><span class="chip" style="background:rgba(255,255,255,.12);color:#fff">Flash sale</span>
+                        <h3 style="font-size:42px;margin:16px 0">Hafta aksiyasi</h3>
+                        <p style="max-width:520px">Bir nechta toifalarni bitta katta banner ichida emas, balki alohida
+                            offer card sifatida ajratdik.</p></div>
+                    <a href="{% url 'mahsulotlar' %}" class="btn soft">Taklifni ochish</a></div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="kicker">Tavsiya</div>
+                    <h2>Eng ko'p ko'rilgan mahsulotlar</h2></div>
+            </div>
+            <div class="product-flow">
+                <article class="product-card" data-product>
+                    <div class="product-image"><img
+                            src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80"
+                            alt="iPhone 15 Pro Max"></div>
+                    <div class="product-body">
+                        <div class="product-meta"><span>Smartfon</span><span class="rating">★ 4.8</span></div>
+                        <h3 class="product-title">iPhone 15 Pro Max</h3>
+                        <p class="muted">Shaharda tez yetkazib berish, rasmiy kafolat va bo'lib to'lash mavjud.</p>
+                        <div class="product-price">
+                            <div>
+                                <div class="price">12 999 000 so'm</div>
+                                <div class="old">13 499 000 so'm</div>
+                            </div>
+                            <div style="display:flex;gap:10px"><a class="btn soft"
+                                                                  href="mahsulot-detail.html">Ko'rish</a>
+                                <button class="btn primary" data-add-cart>Savatga</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card" data-product>
+                    <div class="product-image"><img
+                            src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=80"
+                            alt="Samsung Galaxy S24 Ultra"></div>
+                    <div class="product-body">
+                        <div class="product-meta"><span>Smartfon</span><span class="rating">★ 4.8</span></div>
+                        <h3 class="product-title">Samsung Galaxy S24 Ultra</h3>
+                        <p class="muted">Shaharda tez yetkazib berish, rasmiy kafolat va bo'lib to'lash mavjud.</p>
+                        <div class="product-price">
+                            <div>
+                                <div class="price">11 799 000 so'm</div>
+                            </div>
+                            <div style="display:flex;gap:10px"><a class="btn soft" href="{% url 'mahsulotlar' %}">Ko'rish</a>
+                                <button class="btn primary" data-add-cart>Savatga</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card" data-product>
+                    <div class="product-image"><img
+                            src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?auto=format&fit=crop&w=900&q=80"
+                            alt="MacBook Air M3"></div>
+                    <div class="product-body">
+                        <div class="product-meta"><span>Noutbuk</span><span class="rating">★ 4.8</span></div>
+                        <h3 class="product-title">MacBook Air M3</h3>
+                        <p class="muted">Shaharda tez yetkazib berish, rasmiy kafolat va bo'lib to'lash mavjud.</p>
+                        <div class="product-price">
+                            <div>
+                                <div class="price">15 499 000 so'm</div>
+                                <div class="old">16 200 000 so'm</div>
+                            </div>
+                            <div style="display:flex;gap:10px"><a class="btn soft" href="{% url 'mahsulotlar' %}">Ko'rish</a>
+                                <button class="btn primary" data-add-cart>Savatga</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card" data-product>
+                    <div class="product-image"><img
+                            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+                            alt="Sony WH-1000XM5"></div>
+                    <div class="product-body">
+                        <div class="product-meta"><span>Audio</span><span class="rating">★ 4.8</span></div>
+                        <h3 class="product-title">Sony WH-1000XM5</h3>
+                        <p class="muted">Shaharda tez yetkazib berish, rasmiy kafolat va bo'lib to'lash mavjud.</p>
+                        <div class="product-price">
+                            <div>
+                                <div class="price">4 299 000 so'm</div>
+                                <div class="old">4 699 000 so'm</div>
+                            </div>
+                            <div style="display:flex;gap:10px"><a class="btn soft" href="{% url 'mahsulotlar' %}">Ko'rish</a>
+                                <button class="btn primary" data-add-cart>Savatga</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card" data-product>
+                    <div class="product-image"><img
+                            src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=900&q=80"
+                            alt="LG OLED evo 55"></div>
+                    <div class="product-body">
+                        <div class="product-meta"><span>TV</span><span class="rating">★ 4.8</span></div>
+                        <h3 class="product-title">LG OLED evo 55</h3>
+                        <p class="muted">Shaharda tez yetkazib berish, rasmiy kafolat va bo'lib to'lash mavjud.</p>
+                        <div class="product-price">
+                            <div>
+                                <div class="price">14 299 000 so'm</div>
+                            </div>
+                            <div style="display:flex;gap:10px"><a class="btn soft"
+                                                                  href="{% url 'mahsulotlar' %}">Ko'rish</a>
+                                <button class="btn primary" data-add-cart>Savatga</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card" data-product>
+                    <div class="product-image"><img
+                            src="https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=900&q=80"
+                            alt="Dyson V15 Detect"></div>
+                    <div class="product-body">
+                        <div class="product-meta"><span>Uy texnikasi</span><span class="rating">★ 4.8</span></div>
+                        <h3 class="product-title">Dyson V15 Detect</h3>
+                        <p class="muted">Shaharda tez yetkazib berish, rasmiy kafolat va bo'lib to'lash mavjud.</p>
+                        <div class="product-price">
+                            <div>
+                                <div class="price">8 999 000 so'm</div>
+                                <div class="old">9 850 000 so'm</div>
+                            </div>
+                            <div style="display:flex;gap:10px"><a class="btn soft"
+                                                                  href="{% url 'mahsulotlar' %}">Ko'rish</a>
+                                <button class="btn primary" data-add-cart>Savatga</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %}

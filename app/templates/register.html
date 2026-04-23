@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %} Register{% endblock title %}
+
+{% block content %}
+
+<main class="section">
+    <div class="container auth-layout">
+        <section class="panel auth-side">
+            <div class="kicker" style="color:#c4b5fd">Kabinet</div>
+            <h1 style="font-size:42px">Qulay kirish oynasi</h1>
+            <p style="color:rgba(255,255,255,.75)">Oddiy oq fonli form emas, ikki ustunli auth sahifa.</p></section>
+        <section class="panel auth-card"><h2>Ro'yxatdan o'tish</h2>
+             <form data-redirect="confirm-password.html" action="{% url 'register' %}" method="post">
+                    {% csrf_token %}
+                    <div class="field">
+                        <label>Ism va Familiya</label>
+                        <input type="text" required placeholder="To'liq ismingiz" name="first-name">
+                    </div>
+                    <div class="field">
+                        <label>Email manzilingiz</label>
+                        <input type="email" required placeholder="misol@gmail.com" name="email">
+                    </div>
+                    <div class="field">
+                        <label>Parol</label>
+                        <input type="password" required placeholder="Eng kamida 8 ta belgi" name="password1">
+                    </div>
+                    <div class="field">
+                        <label>Parolni tasdiqlang</label>
+                        <input type="password" required placeholder="Parolni qayta kiriting" name="password2">
+                    </div>
+                    <button type="submit" class="btn btn-accent"
+                            style="width:100%; margin-top:10px; font-size:1.1rem; padding:14px;">Ro'yxatdan o'tish
+                    </button>
+                </form>
+            <div style="margin-top:16px"><a href="{% url 'forgot-password' %}" class="muted">Parolni unutdingizmi?</a></div>
+            <div style="margin-top:8px"><a href="{% url 'login' %}" class="muted">kirish</a></div>
+        </section>
+    </div>
+</main>
+{% endblock content %}

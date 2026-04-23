@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %} Mahsulotlar {% endblock title %}
+
+{% block content %}
+<main class="section">
+    <div class="container catalog-layout">
+        <aside class="panel sidebar"><h3>Katalog bo'limlari</h3>
+            <div class="side-menu"><a href="#">Bestseller</a><a href="#">Smartfonlar</a><a href="#">Noutbuklar</a><a
+                    href="#">TV va media</a><a href="#">Uy jihozlari</a></div>
+            <h3 style="margin-top:22px">Filter</h3>
+            <div class="filter-list">
+                <div class="filter-pill active">Tayyor yetkazish</div>
+                <div class="filter-pill">Muddatli to'lov</div>
+                <div class="filter-pill">Premium</div>
+                <div class="filter-pill">Chegirmadagi</div>
+            </div>
+        </aside>
+        <section>
+            <div class="toolbar">
+                <div>
+                    <div class="kicker">Katalog</div>
+                    <h2 style="margin:6px 0 0">Mahsulotlar oqimi</h2></div>
+                <div class="searchbar"><span>⌕</span><input data-search placeholder="Mahsulot qidiring"></div>
+            </div>
+            <div class="notice">Bu sahifada struktura marketplace ro'yxatidan ko'ra katalog panel uslubida qurilgan.
+            </div>
+                      <div class="product-flow">
+
+                        {% for product in products %}
+                            <div class="product-card">
+
+                                {% if product.old_price %}
+                                    <div class="badge">Chegirma</div>
+                                {% else %}
+                                    <div class="badge">Yangi</div>
+                                {% endif %}
+
+                                <a href="{% url 'mahsulot-detail' product.id %}" class="product-img">
+                                    <img src="{{ product.img.url }}" alt="{{ product.title }}">
+                                </a>
+
+                                <div class="product-info">
+
+                                    <div class="product-category">
+                                        {{ product.category }}
+                                    </div>
+
+                                    <h3 class="product-title">
+                                        <a href="{% url 'mahsulot-detail' product.id %}">
+                                            {{ product.title }}
+                                        </a>
+                                    </h3>
+
+                                    <ul class="rating">
+                                        <li class="{% if product.review < 1 %}empty{% endif %}">
+                                            <i class="fa fa-star"></i>
+                                        </li>
+                                        <li class="{% if product.review < 2 %}empty{% endif %}">
+                                            <i class="fa fa-star"></i>
+                                        </li>
+                                        <li class="{% if product.review < 3 %}empty{% endif %}">
+                                            <i class="fa fa-star"></i>
+                                        </li>
+                                        <li class="{% if product.review < 4 %}empty{% endif %}">
+                                            <i class="fa fa-star"></i>
+                                        </li>
+                                        <li class="{% if product.review < 5 %}empty{% endif %}">
+                                            <i class="fa fa-star"></i>
+                                        </li>
+                                    </ul>
+
+                                    <div class="product-price-row">
+
+                                        <div class="price-box">
+                                            {% if product.old_price %}
+                                                <span class="old-price">
+                                            {{ product.old_price }} $
+                                        </span>
+                                            {% endif %}
+
+                                            <span class="price">
+                                        {{ product.price }} $
+                                    </span>
+                                        </div>
+
+
+                                        <a href="#" class="add-cart-btn">
+                                            <i class="fa-solid fa-cart-plus"></i>
+                                        </a>
+                                    </div>
+
+                                    <a href="{% url 'mahsulot-detail' product.id %}" class="btn btn-outline">
+                                        Batafsil
+                                    </a>
+
+                                </div>
+                            </div>
+                        {% endfor %}
+
+                    </div>
+                            <div class="pagination">
+
+                        {% if page_obj.has_previous %}
+                            <a class="page-btn" href="?page={{ page_obj.previous_page_number }}">‹</a>
+                        {% endif %}
+
+                        {% for page in page_obj.paginator.page_range %}
+                            {% if page == page_obj.number %}
+                                <a class="page-btn active" href="#">{{ page }}</a>
+                            {% else %}
+                                <a class="page-btn" href="?page={{ page }}">{{ page }}</a>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <a class="page-btn" href="?page={{ page_obj.next_page_number }}">›</a>
+                        {% endif %}
+
+                    </div>
+        </section>
+    </div>
+</main>
+{% endblock content %}

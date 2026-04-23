@@ -1,0 +1,27 @@
+
+    {% extends 'base.html' %}
+
+    {% block title %} Blog {% endblock title %}
+
+    {% block content %}
+<main class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <div class="kicker">Trendlar</div>
+                <h2>Sotuv va tanlov bo'yicha maqolalar</h2></div>
+        </div>
+        <div class="blog-grid">
+            <article class="panel blog-card"><span class="chip">Guide</span>
+                <h3><a href="{% url 'blog-detail' portfolio.id %}">2026 uchun noutbuk tanlash</a></h3>
+                <p class="muted">Ish, o'qish va kontent yaratish uchun qanday model qulay?</p></article>
+            <article class="panel blog-card"><span class="chip">Audio</span>
+                <h3><a href="{% url 'blog-detail' %}">Shovqinni bosuvchi quloqchinlar</a></h3>
+                <p class="muted">Kunlik ishlash uchun eng foydali formatlar.</p></article>
+            <article class="panel blog-card"><span class="chip">Home</span>
+                <h3><a href="{% url 'blog-detail' %}">Uy texnikasida minimalizm</a></h3>
+                <p class="muted">Kam joy egallaydigan, ko'p foyda beradigan qurilmalar.</p></article>
+        </div>
+    </div>
+</main>
+{% endblock content %}

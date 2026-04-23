@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TezKart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="header">
+    <div class="container topbar">
+        <div>TezKart · shahardagi kundalik xaridlar uchun</div>
+        <div>24/7 buyurtma</div>
+        <div>+998 90 123 45 67</div>
+    </div>
+    <div class="container nav-wrap">
+        <div class="nav">
+            <a href="{% url 'index' %}" class="brand"><span class="brand-mark">TK</span> <span>TezKart</span></a>
+            <nav class="nav-links"><a href="{% url 'index' %}" class="active">Bosh sahifa</a>
+                <a href="{% url 'mahsulotlar' %}" class="">Katalog</a>
+                <a href="{% url 'blog' %}" class="">Trendlar</a>
+                <a href="{% url 'biz-haqimizda' %}" class="">Biz haqimizda</a>
+                <a href="{% url 'aloqa' %}" class="">Aloqa</a>
+                <a href="{% url 'logout' %}">Logout</a>
+
+            </nav>
+            <div class="nav-tools">
+                <button class="icon-btn mobile-only" data-mobile>☰</button>
+                <button class="icon-btn" data-theme-toggle>◐</button>
+                <a class="icon-btn" href="{% url 'login' %}">👤</a>
+                <a class="icon-btn" href="{% url 'savatcha' %}" style="position:relative">🛒<span data-cart-count style="position:absolute;top:-6px;right:-3px;background:var(--danger);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center">2</span></a>
+            </div>
+        </div>
+    </div>
+</header>
+{% block content %}
+
+{% endblock content %}
+
+<footer class="footer">
+    <div class="container panel footer-grid">
+        <div><a href="{% url 'index' %}" class="brand"><span class="brand-mark">TK</span> <span>TezKart</span></a>
+            <p style="margin-top:14px">Qulay katalog, tez yetkazib berish va toza, zamonaviy shopping tajribasi uchun
+                yaratilgan demo loyiha.</p></div>
+        <div><h4>Bo'limlar</h4>
+            <div class="footer-links"><a href="{% url 'mahsulotlar' %}">Katalog</a><a href="{% url 'savatcha' %}">Savatcha</a><a
+                    href="{% url 'checkout' %}">Rasmiylashtirish</a></div>
+        </div>
+        <div><h4>Kompaniya</h4>
+            <div class="footer-links"><a href="{% url 'biz-haqimizda' %}">Jamoa</a><a href="{% url 'blog' %}">Trendlar</a><a
+                    href="{% url 'aloqa' %}">Bog'lanish</a></div>
+        </div>
+        <div><h4>Yangiliklar</h4>
+            <p>Chegirma va yangi kolleksiyalar bo'yicha xabarnoma.</p><a href="{% url 'register' %}" class="btn primary">Obuna
+                bo'lish</a></div>
+    </div>
+</footer>
+<div id="toast-container" class="toast-container"></div>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
